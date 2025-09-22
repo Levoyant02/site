@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} - Fawass{% endblock %}
+
+{% block content %}
+
+    <!-- Section Détail Produit -->
+    <section class="product-detail-hero">
+        <div class="container">
+            <div class="product-detail-content">
+                <div class="product-detail-image">
+                    {% if product.get_main_image %}
+                        <div class="main-image-container">
+                            <img src="{{ product.get_main_image.url }}" alt="{{ product.name }}" class="detail-img main-img" id="mainImage">
+                            <div class="image-zoom-hint">🔍 Cliquer pour agrandir</div>
+                        </div>
+                        {% if product.get_image_count > 1 %}
+                        <div class="image-gallery">
+                            <div class="gallery-title">
+                                <span>📷 {{ product.get_image_count }} image{{ product.get_image_count|pluralize:"s" }}</span>
+                            </div>
+                            <div class="thumbnails-container">
+                                {% for image in product.get_all_images %}
+                                <div class="thumbnail {% if image.is_main %}active{% endif %}"
+                                     onclick="changeMainImage('{{ image.image.url }}', this, '{{ image.alt_text|default:product.name }}')"
+                                     tabindex="0"
+                                     aria-selected="{% if image.is_main %}true{% else %}false{% endif %}"
+                                     role="button"
+                                     aria-label="Voir l'image {{ forloop.counter }} sur {{ product.get_image_count }}">
+                                    <img src="{{ image.image.url }}" alt="{{ image.alt_text|default:product.name }}">
+                                    {% if image.is_main %}
+                                    <div class="main-badge">Principal</div>
+                                    {% endif %}
+                                </div>
+                                {% endfor %}
+                            </div>
+                            <div class="gallery-help"></div>
+                        </div>
+                        {% endif %}
+                    {% else %}
+                        <div class="detail-placeholder">
+                            <span>{{ product.name|truncatewords:2 }}</span>
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="product-detail-info">
+                    <div class="breadcrumb">
+                        <a href="{% url 'index' %}">Accueil</a> > 
+                        <a href="{% url 'products' %}">Produits</a> > 
+                        <a href="{% url 'products' %}?category={{ product.category.slug }}">{{ product.category.name }}</a> > 
+                        <span>{{ product.name }}</span>
+                    </div>
+                    <h1>{{ product.name }}</h1>
+                    <div class="product-category-badge">{{ product.category.name }}</div>
+                   <!-- {% if product.price %}
+                        <div class="product-price">{{ product.price|floatformat:0 }} XOF</div>
+                    {% endif %} -->
+                    <div class="product-description">
+                        <h3>Description</h3>
+                        <p>{{ product.description }}</p>
+                    </div>
+                    <div class="product-actions">
+                        <a href="{% url 'contact' %}?produit={{ product.slug }}" class="btn-primary">
+                            📞 Contacter pour commander
+                        </a>
+                        <a href="{% url 'products' %}" class="btn-secondary">
+                            ← Retour aux produits
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Produits Similaires -->
+    {% if related_products %}
+    <section class="related-products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Produits Similaires</h2>
+                <p>Découvrez d'autres produits de la catégorie {{ product.category.name }}</p>
+            </div>
+            <div class="products-grid">
+                {% for related_product in related_products %}
+                <div class="product-card">
+                    <div class="product-image">
+                        {% if related_product.image %}
+                            <img src="{{ related_product.image.url }}" alt="{{ related_product.name }}">
+                        {% else %}
+                            <div class="product-placeholder">{{ related_product.name|truncatewords:2 }}</div>
+                        {% endif %}
+                        <div class="product-overlay">
+                            <a href="{% url 'product_detail' related_product.slug %}" class="quick-view-btn">Voir détails</a>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">{{ related_product.category.name }}</span>
+                        <h3>{{ related_product.name }}</h3>
+                        <p>{{ related_product.description|truncatewords:15 }}</p>
+                        {% if related_product.price %}
+                            <div class="price">{{ related_product.price|floatformat:0 }} XOF</div>
+                        {% endif %}
+                        <a href="{% url 'contact' %}?produit={{ related_product.slug }}" class="add-to-cart-btn">Contacter</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Section CTA -->
+    <section class="product-cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Intéressé par ce produit ?</h2>
+                <p>Contactez-nous pour plus d'informations, connaître la disponibilité ou passer commande.</p>
+                <div class="cta-buttons">
+                    <a href="{% url 'contact' %}?produit={{ product.slug }}" class="btn-primary">
+                        💬 Nous contacter
+                    </a>
+                    <a href="{% url 'products' %}" class="btn-secondary">
+                        🛍️ Voir tous nos produits
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function changeMainImage(imageUrl, thumbnailElement, altText) {
+    const mainImage = document.getElementById('mainImage');
+    if (mainImage) {
+        mainImage.style.opacity = '0.5';
+        setTimeout(() => {
+            mainImage.src = imageUrl;
+            if (altText) mainImage.alt = altText;
+            mainImage.style.opacity = '1';
+        }, 150);
+    }
+    const thumbnails = document.querySelectorAll('.thumbnail');
+    thumbnails.forEach(thumb => thumb.classList.remove('active'));
+    if (thumbnailElement) thumbnailElement.classList.add('active');
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const mainImage = document.getElementById('mainImage');
+    if (mainImage) {
+        mainImage.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+        mainImage.addEventListener('click', function() {
+            this.classList.toggle('zoomed');
+        });
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Fawass - Nos Produits{% endblock %}
+
+{% block content %}
+
+    <!-- Section Héro Produits -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-content">
+                <h1>Nos Produits</h1>
+                <p>Découvrez notre gamme complète de produits de qualité, soigneusement sélectionnés pour répondre à tous vos besoins au Togo.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Recherche et Filtres -->
+    <section class="products-filters">
+        <div class="container">
+            <!-- Barre de recherche -->
+            <div class="search-section">
+                <form method="GET" class="search-form">
+                    <div class="search-input-group">
+                        <input type="text" 
+                               name="search" 
+                               placeholder="Rechercher un produit..." 
+                               value="{{ search_query|default:'' }}"
+                               class="search-input">
+                        <button type="submit" class="search-btn">🔍</button>
+                    </div>
+                    {% if current_category %}
+                        <input type="hidden" name="category" value="{{ current_category }}">
+                    {% endif %}
+                </form>
+            </div>
+            
+            <!-- Filtres par catégorie -->
+            <div class="filter-buttons">
+                <a href="{% url 'products' %}" class="filter-btn {% if not current_category %}active{% endif %}">Tous les produits</a>
+                {% for category in categories %}
+                <a href="{% url 'products' %}?category={{ category.slug }}" class="filter-btn {% if current_category == category.slug %}active{% endif %}">{{ category.name }}</a>
+                {% endfor %}
+            </div>
+            
+            <!-- Résultats de recherche -->
+            {% if search_query %}
+            <div class="search-results-info">
+                <p>Résultats pour "<strong>{{ search_query }}</strong>" : {{ products|length }} produit{{ products|length|pluralize }}</p>
+                <a href="{% url 'products' %}" class="clear-search">✕ Effacer la recherche</a>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Section Produits -->
+    <section class="products-section">
+        <div class="container">
+            <div class="products-grid" id="products-grid">
+                {% for product in products %}
+                <div class="product-card" data-category="{{ product.category.slug }}">
+                    <div class="product-image">
+                        {% if product.get_main_image %}
+                            <img src="{{ product.get_main_image.url }}" alt="{{ product.name }}">
+                        {% else %}
+                            <div class="product-placeholder">📦</div>
+                        {% endif %}
+                        <div class="product-overlay">
+                            <a href="{% url 'product_detail' product.slug %}" class="quick-view-btn">Voir détails</a>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">{{ product.category.name }}</span>
+                        <h3>{{ product.name }}</h3>
+                        <p>{{ product.description|truncatewords:15 }}</p>
+                        <!-- {% if product.price %}
+                            <div class="price">{{ product.price|floatformat:0 }} XOF</div>
+                        {% endif %} -->
+                        <a href="{% url 'contact' %}?produit={{ product.slug }}" class="add-to-cart-btn">Contacter pour commander</a>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12 text-center">
+                    <p>Aucun produit disponible pour le moment.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Section CTA -->
+    <section class="products-cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Vous ne trouvez pas ce que vous cherchez ?</h2>
+                <p>Contactez-nous ! Nous pouvons vous aider à trouver le produit parfait pour vos besoins.</p>
+                <a href="{% url 'contact' %}" class="cta-button">Nous contacter</a>
+            </div>
+        </div>
+    </section>
+
+{% endblock %}

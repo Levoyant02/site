@@ -1,0 +1,211 @@
+/* Carrousel de produits - Styles pour images multiples */
+
+.product-carousel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.product-slides {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.product-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.product-slide.active {
+    opacity: 1;
+}
+
+.product-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.3s ease;
+}
+
+.product-slide img:hover {
+    transform: scale(1.05);
+}
+
+/* Contrôles du carrousel produit */
+.product-carousel-controls {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 10px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+}
+
+.product-carousel:hover .product-carousel-controls {
+    opacity: 1;
+}
+
+.product-prev, .product-next {
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--dark-color);
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.product-prev:hover, .product-next:hover {
+    background: rgba(255, 255, 255, 1);
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.product-prev:active, .product-next:active {
+    transform: scale(0.95);
+}
+
+/* Indicateurs du carrousel produit */
+.product-indicators {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+}
+
+.product-carousel:hover .product-indicators {
+    opacity: 1;
+}
+
+.product-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+.product-indicator:hover {
+    background: rgba(255, 255, 255, 0.8);
+    transform: scale(1.1);
+}
+
+.product-indicator.active {
+    background: rgba(255, 255, 255, 1);
+    transform: scale(1.2);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .product-prev, .product-next {
+        width: 28px;
+        height: 28px;
+        font-size: 16px;
+    }
+    
+    .product-indicators {
+        bottom: 8px;
+        gap: 4px;
+    }
+    
+    .product-indicator {
+        width: 8px;
+        height: 8px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .product-carousel-controls {
+        padding: 0 5px;
+    }
+    
+    .product-prev, .product-next {
+        width: 26px;
+        height: 26px;
+        font-size: 14px;
+    }
+    
+    .product-indicators {
+        bottom: 6px;
+        gap: 3px;
+    }
+    
+    .product-indicator {
+        width: 7px;
+        height: 7px;
+    }
+}
+
+/* Animation d'entrée */
+@keyframes fadeInSlide {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.product-slide.active {
+    animation: fadeInSlide 0.5s ease-out;
+}
+
+/* Badge pour indiquer plusieurs images */
+.product-carousel::before {
+    content: "📷 " attr(data-count);
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+}
+
+.product-carousel:hover::before {
+    opacity: 1;
+}
+
+/* Style pour produits sans carrousel (image unique) */
+.product-image > img {
+    transition: transform 0.3s ease;
+}
+
+.product-image > img:hover {
+    transform: scale(1.05);
+}

@@ -1,0 +1,192 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Fawass - Contact{% endblock %}
+
+{% block content %}
+
+    <!-- Section Héro Contact -->
+    <section class="contact-hero">
+        <div class="container">
+            <div class="page-hero-content">
+                <h1>Contactez-nous</h1>
+                <p>Nous sommes là pour répondre à toutes vos questions et vous accompagner dans vos achats.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section class="contact-content">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Formulaire de contact -->
+                <div class="contact-form-container">
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                    
+                    <form class="contact-form" id="contactForm" method="post">
+                        {% csrf_token %}
+                        <h3>Envoyez-nous un message</h3>
+                        
+                        {% if product %}
+                            <div class="product-info-banner">
+                                <p><strong>Produit sélectionné :</strong> {{ product.name }}</p>
+                            </div>
+                        {% endif %}
+                        
+                        <div class="form-group">
+                            <label for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+                            {{ form.name }}
+                            {% if form.name.errors %}
+                                <span class="error-message">{{ form.name.errors.0 }}</span>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                                <span class="error-message">{{ form.email.errors.0 }}</span>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="{{ form.phone.id_for_label }}">{{ form.phone.label }}</label>
+                            {{ form.phone }}
+                            {% if form.phone.errors %}
+                                <span class="error-message">{{ form.phone.errors.0 }}</span>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="{{ form.subject.id_for_label }}">{{ form.subject.label }}</label>
+                            {{ form.subject }}
+                            {% if form.subject.errors %}
+                                <span class="error-message">{{ form.subject.errors.0 }}</span>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="{{ form.message.id_for_label }}">{{ form.message.label }}</label>
+                            {{ form.message }}
+                            {% if form.message.errors %}
+                                <span class="error-message">{{ form.message.errors.0 }}</span>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                {{ form.consent }}
+                                <span class="checkmark"></span>
+                                {{ form.consent.label }}
+                            </label>
+                            {% if form.consent.errors %}
+                                <span class="error-message">{{ form.consent.errors.0 }}</span>
+                            {% endif %}
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <span class="btn-text">Envoyer le message</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Informations de contact -->
+                <div class="contact-info">
+                    <h3>Nos coordonnées</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <h4>Adresse</h4>
+                            <p>Quartier Akodessewa<br>Lomé, Togo</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-details">
+                            <h4>Téléphone</h4>
+                            <p>+228 XX XX XX XX</p>
+                            <p>+228 YY YY YY YY</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <p>contact@fawass.tg</p>
+                            <p>commandes@fawass.tg</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">🕒</div>
+                        <div class="contact-details">
+                            <h4>Horaires d'ouverture</h4>
+                            <p>Lundi - Vendredi : 8h00 - 18h00</p>
+                            <p>Samedi : 8h00 - 16h00</p>
+                            <p>Dimanche : Fermé</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">💬</div>
+                        <div class="contact-details">
+                            <h4>WhatsApp</h4>
+                            <p>+228 92492870</p>
+                            <a href="https://wa.me/22892492870?text=Bonjour%20je%20veux%20plus%20d%27infos" target="_blank" rel="noopener noreferrer" class="whatsapp-btn">Discuter sur WhatsApp</a>
+                        </div>
+                    </div>
+
+                    <!-- Réseaux sociaux -->
+                    <div class="social-contact">
+                        <h4>Suivez-nous</h4>
+                        
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carte (placeholder) -->
+            <div class="map-placeholder">
+                <p>📍 Carte de localisation - Lomé, Togo</p>
+                <small>Intégration Google Maps à venir</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section FAQ rapide -->
+    <section class="quick-faq">
+        <div class="container">
+            <div class="section-header">
+                <h2>Questions fréquentes</h2>
+                <p>Trouvez rapidement des réponses à vos questions</p>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4>🚚 Comment passer une commande ?</h4>
+                    <p>Contactez-nous par téléphone, email ou WhatsApp avec la liste des produits souhaités. Nous vous confirmerons la disponibilité et les prix.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>💰 Quels sont les moyens de paiement ?</h4>
+                    <p>Nous acceptons les paiements en espèces, par mobile money (T-Money, Flooz) et par virement bancaire.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>📦 Livrez-vous partout au Togo ?</h4>
+                    <p>Oui, nous livrons dans tout le Togo. Les frais de livraison varient selon la distance et le poids de votre commande.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>⏰ Quels sont vos délais de livraison ?</h4>
+                    <p>Pour Lomé : 24-48h. Pour les autres villes : 2-5 jours ouvrables selon la destination.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+{% endblock %}
